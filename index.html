@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#132639">
-<meta name="robots" content="noindex,nofollow"><meta name="description" content="逐雪 · 巅峰联赛，挑战 122 个雪场。"><title>逐雪 · 巅峰联赛</title>
+<link rel="preload" href="game.js?v=45" as="script"><link rel="preload" href="start45.js" as="script"><meta name="robots" content="noindex,nofollow"><meta name="description" content="逐雪 · 巅峰联赛，挑战 122 个雪场。"><title>逐雪 · 巅峰联赛</title>
 <style>
 :root{--orange:#ff571e;--pad:clamp(22px,4.3vw,82px);--top:clamp(22px,5vh,60px);--safe:max(env(safe-area-inset-bottom),22px)}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1653,6 +1653,17 @@ body.combat24 #hud:has(#damage31:not([hidden])) #sent31{top:auto;bottom:18%}
 @media(orientation:portrait){
  body.combat24 #hud #damage31,body.combat24 #hud #event33,body.combat24 #hud #sent31{top:max(31%,calc(var(--speedTop) + var(--digits) + 46px))}
 }
+/* Keep the line of sight clear and fade crystalline edges with the actual lock. */
+#hud #glass31{background:radial-gradient(ellipse at center,transparent 58%,rgba(var(--glow),.16) 78%,rgba(var(--glow),.55));box-shadow:inset 0 0 4vw rgba(var(--glow),.53)}
+#hud #glass31 svg,#glass31:not([data-type="5"]) canvas{display:none}
+#glass31 canvas{width:100%;height:100%;opacity:.95}
+#hud #damage31{border:1px solid rgba(var(--glow),.58);border-radius:13px;background:linear-gradient(110deg,rgba(var(--glow),.18),transparent 54%),#06182ded;box-shadow:0 6px 21px #00122d55,inset 0 1px 0 #ffffff21;max-width:94vw;gap:10px}
+#hud #hitIcon31{color:var(--ice);filter:drop-shadow(0 0 5px rgba(var(--glow),.7))}
+#hud #remaining31{font-variant-numeric:tabular-nums;color:var(--ice)}
+#hud #drain31{height:3px;box-shadow:0 0 8px var(--ice)}
+#hud #event33{background:#06172eef;color:#fff;border-color:var(--ink45);box-shadow:0 6px 18px #0017315c}
+#hud #event33:after{background:var(--ink45);box-shadow:0 0 8px var(--ink45)}
+@media(max-width:420px){#hud #damage31{gap:6px;padding:7px 9px}#hud #attacker31{font-size:10px}#hud #event33{font-size:12px}}
 #planner17{width:min(1140px,96vw);padding:clamp(14px,2vw,26px);background:linear-gradient(135deg,#102f46,#061a2d 68%);max-height:95dvh;border-radius:16px;overflow:auto;overscroll-behavior:contain}
 #planner17 h2{font-size:23px;margin:5px 0;display:inline-block}
 #planner17>p{display:inline-block;margin:4px 14px;font-size:13px}
@@ -1958,4 +1969,4 @@ window.raceRetry=function(){
  status.innerHTML='加载中断，请检查网络后重试。<br><button type="button" style="background:#fd531b;border:0;border-radius:10px;color:white;font-weight:bold;font-size:16px;padding:12px 28px;margin-top:18px">重新加载</button>';
  status.querySelector('button').onclick=()=>location.reload()
 }
-</script><script src="game.js?v=44" onerror="raceRetry()"></script></body></html>
+</script><script defer src="start45.js"></script><script defer src="game.js?v=45" onerror="raceRetry()"></script></body></html>
